@@ -243,21 +243,33 @@ dialog ol{padding-left:22px;display:grid;gap:8px;margin:12px 0 20px}
 </dialog>
 
 <script>
-  // APK का लिंक सिर्फ़ यहाँ बदलना है (GitHub Releases का लिंक डालिए)
-  var APK_URL = 'https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/Nkanical-Jobs-latest.apk';
+  // APK का लिंक सिर्फ़ यहाँ बदलना है
+  var APK_URL = "Nkanical-Jobs-latest.apk";
+
   // भरी हुई सीटों की संख्या यहाँ बदलनी है (0 से 100)
-  var SEATS_TAKEN = 0;
+  var SEATS_TAKEN = 9;
 
-  document.querySelectorAll('[data-apk]').forEach(function(a){ a.href = APK_URL; });
+  // सारे डाउनलोड बटनों पर लिंक लगाना
+  document.querySelectorAll('[data-apk]').forEach(function (a) {
+    a.href = APK_URL;
+  });
 
-  var total = 100, taken = Math.min(Math.max(SEATS_TAKEN, 0), total);
+  // सीट काउंटर
+  var total = 100;
+  var taken = Math.min(Math.max(SEATS_TAKEN, 0), total);
   document.getElementById('seatsLeft').textContent = total - taken;
   document.getElementById('seatsTaken').textContent = taken;
   document.getElementById('seatsBar').style.width = taken + '%';
 
+  // इंस्टॉल गाइड
   var guide = document.getElementById('guide');
-  document.getElementById('openGuide').addEventListener('click', function(e){ e.preventDefault(); guide.showModal(); });
-  document.getElementById('closeGuide').addEventListener('click', function(){ guide.close(); });
+  document.getElementById('openGuide').addEventListener('click', function (e) {
+    e.preventDefault();
+    guide.showModal();
+  });
+  document.getElementById('closeGuide').addEventListener('click', function () {
+    guide.close();
+  });
 </script>
 </body>
 </html>
